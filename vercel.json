@@ -66,12 +66,42 @@
     },
     {
       "source": "/cierre/examples",
-      "destination": "/cierre/jul/",
+      "destination": "/cierre/bloque-01/",
       "permanent": true
     },
     {
       "source": "/cierre/examples/:path*",
-      "destination": "/cierre/jul/:path*",
+      "destination": "/cierre/bloque-01/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/cierre/jul",
+      "destination": "/cierre/bloque-01/",
+      "permanent": true
+    },
+    {
+      "source": "/cierre/jul/:path*",
+      "destination": "/cierre/bloque-01/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/cierre/oct",
+      "destination": "/cierre/bloque-02/",
+      "permanent": true
+    },
+    {
+      "source": "/cierre/oct/:path*",
+      "destination": "/cierre/bloque-02/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/cierre/feb",
+      "destination": "/cierre/bloque-03/",
+      "permanent": true
+    },
+    {
+      "source": "/cierre/feb/:path*",
+      "destination": "/cierre/bloque-03/:path*",
       "permanent": true
     },
     {
@@ -189,5 +219,7 @@
       "destination": "/how-to-win-friends/group-b/leadership-session/",
       "permanent": false
     }
-  ]
+  ],
+  "framework": null,
+  "outputDirectory": "site"
 }

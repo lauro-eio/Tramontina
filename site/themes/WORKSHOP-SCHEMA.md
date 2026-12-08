@@ -14,7 +14,7 @@ Companion: [`../AUTHORING.md`](../AUTHORING.md) · [`../PROGRAM.md`](../PROGRAM.
 | **Folder code** | Exactly **3 letters** under `themes/` | `gty`, `tcm`, `hwf` |
 | **Public slug (Vercel)** | Long workshop name in the URL | `/negociacion-tactica/` |
 | **Commercial title** | Human name on landings / README | Negociación Táctica y Empresarial |
-| **Cierre** | `themes/cierre/{jul\|oct\|feb}/` · public `/cierre/…` | JUL / OCT / FEB |
+| **Cierre** | `themes/cierre/{bloque-01\|bloque-02\|bloque-03}/` · public `/cierre/…` | Bloque 1 / 2 / 3 |
 
 No root aliases. You browse `themes/gty/`; participants open `/negociacion-tactica/`.
 
@@ -67,7 +67,7 @@ Never Abrir a bare directory.
 | --- | --- |
 | Builder / instructor | `themes/{code}/` (and `/themes/{code}/` on the site) |
 | Participants | `/{public-slug}/group-{a\|b}/leadership-session/` |
-| Cierre | `/cierre/jul/` etc. |
+| Cierre | `/cierre/bloque-01/` etc. |
 
 `vercel.json` **rewrites** public slugs → `themes/{code}/` (URL bar keeps the long name). Short codes `/gty/…` redirect to the long slug.
 
@@ -75,7 +75,7 @@ Never Abrir a bare directory.
 
 ## 6. Cierre
 
-Every **3** workshops → one close: `jul` / `oct` / `feb`.
+Every **3** workshops → one close: `bloque-01` / `bloque-02` / `bloque-03`.
 
 ---
 

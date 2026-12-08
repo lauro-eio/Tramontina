@@ -1,28 +1,20 @@
 # Tramontina
 
-Instructor-facing static site (`lauro-eio/Tramontina`).
+Client hub — tailored Global Leadership workshops (instructor HTML). Layout: [`../POLICIES.md`](../POLICIES.md). Remote: `lauro-eio/Tramontina` → Vercel `site/`.
 
-**Schema:** [`themes/WORKSHOP-SCHEMA.md`](themes/WORKSHOP-SCHEMA.md)  
-Also: [`AUTHORING.md`](AUTHORING.md) · [`PROGRAM.md`](PROGRAM.md) · [`_source/SHARE-URLS.md`](_source/SHARE-URLS.md)
+Open [`site/index.html`](site/index.html).
 
-## Layout
+| Engagement | Channel | Where |
+| --- | --- | --- |
+| Monthly themes (gty, tcm, hwf) + cierres | `html` | [`site/themes/`](site/themes/) |
+| Participant CSV / share notes | `local` | [`data/`](data/), [`_source/`](_source/) |
 
-```text
-themes/{code}/              # short code you manage: gty, tcm, hwf
-  README.md                 # commercial title + public slug
-  index.html                # instructor hub
-  group-a|b/…
-themes/cierre/{jul|oct|feb}/
-```
-
-No root shortcuts. Vercel rewrites long public slugs onto `themes/{code}/`.
-
-## URLs
-
-| Audience | Example |
+| Path | Role |
 | --- | --- |
-| You (builder) | `/themes/gty/` |
-| Participants | `/negociacion-tactica/group-a/leadership-session/` |
-| Cierre | `/cierre/jul/` |
+| [`site/`](site/) | Published instructor site |
+| [`PROGRAM.md`](PROGRAM.md) | 9-theme program math |
+| [`AUTHORING.md`](AUTHORING.md) | Theme schema + public slugs |
+| [`VIEW.md`](VIEW.md) | Ship to GitHub / Vercel |
+| [`site/themes/WORKSHOP-SCHEMA.md`](site/themes/WORKSHOP-SCHEMA.md) | Frozen theme folder schema |
 
-Hub: **Abrir** → local facilitador · **Copiar** → public long URL.
+Lane: **global-leadership tailored** (not a nested `gleadership/` folder). Future non-GL jobs land as sibling engagements under this hub.

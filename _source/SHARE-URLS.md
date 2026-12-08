@@ -1,6 +1,6 @@
 # Instructor share URLs
 
-Schema: [`themes/WORKSHOP-SCHEMA.md`](../themes/WORKSHOP-SCHEMA.md).
+Schema: [`site/themes/WORKSHOP-SCHEMA.md`](../site/themes/WORKSHOP-SCHEMA.md).
 
 ## Instructor hubs (short codes)
 
@@ -21,7 +21,9 @@ Schema: [`themes/WORKSHOP-SCHEMA.md`](../themes/WORKSHOP-SCHEMA.md).
 | tcm | A leadership | `/adaptabilidad-operativa/group-a/leadership-session/` |
 | tcm | B leadership | `/adaptabilidad-operativa/group-b/leadership-session/` |
 | hwf | B leadership | `/how-to-win-friends/group-b/leadership-session/` |
-| cierre | JUL | `/cierre/jul/` |
+| cierre | Bloque 1 | `/cierre/bloque-01/` |
+| cierre | Bloque 2 deck | `/cierre/bloque-02/deck/session.html` |
+| cierre | Bloque 3 | `/cierre/bloque-03/` |
 
 ## Hub UX
 

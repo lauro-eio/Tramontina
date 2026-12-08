@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Cierre Bloque 2 · Interacción · Tramontina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --ink: #f4f7fa;
+  --muted: #9aadc0;
+  --navy: #0d1a2e;
+  --navy-2: #152438;
+  --navy-3: #1a2b45;
+  --accent: #fdba74;
+  --accent-deep: #c2410c;
+  --warn: #fbbf24;
+  --white: #ffffff;
+  --line: rgba(255,255,255,0.12);
+  --font: "DM Sans", system-ui, sans-serif;
+  --display: "Fraunces", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%;
+  background: var(--navy);
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: hidden;
+}
+.deck { height: 100%; position: relative; }
+.slide {
+  display: none;
+  height: 100%;
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1.75rem, 5vw, 4.5rem) 4.5rem;
+  background:
+    radial-gradient(900px 500px at 100% 0%, rgba(194,65,12,0.18), transparent 55%),
+    radial-gradient(700px 400px at 0% 100%, rgba(26,43,69,0.9), transparent 50%),
+    linear-gradient(165deg, var(--navy) 0%, var(--navy-2) 55%, #0a1524 100%);
+  flex-direction: column;
+  justify-content: center;
+}
+.slide.active { display: flex; animation: in 0.35s cubic-bezier(0.22,1,0.36,1); }
+@keyframes in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.slide.hero { justify-content: flex-end; padding-bottom: 12vh; }
+.kicker {
+  font-size: .78rem; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 .6rem;
+}
+h1 {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  font-weight: 700; letter-spacing: -.02em;
+  line-height: 1.12; margin: 0 0 .75rem; max-width: 18ch;
+}
+h2 {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 700; letter-spacing: -.02em;
+  margin: 0 0 1.25rem; line-height: 1.15;
+}
+.lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: rgba(244,247,250,.82); max-width: 40rem; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.5rem; }
+.chip {
+  padding: .4rem .85rem; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.06);
+  font-size: .88rem; color: rgba(244,247,250,.9);
+}
+.tag {
+  display: inline-block; font-size: .75rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .75rem;
+}
+ul.bullets {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: .85rem;
+  max-width: 44rem;
+}
+ul.bullets li {
+  position: relative; padding-left: 1.5rem;
+  font-size: clamp(1.05rem, 2.1vw, 1.4rem); line-height: 1.4;
+}
+ul.bullets li::before {
+  content: ""; position: absolute; left: 0; top: .55em;
+  width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent-deep);
+}
+.grid-2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  max-width: 56rem;
+}
+.grid-3 {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;
+  max-width: 56rem;
+}
+@media (max-width: 900px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+.card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--line);
+  border-radius: 14px; padding: 1.15rem 1.25rem;
+}
+.card h3 {
+  margin: 0 0 .65rem; font-size: 1.05rem; color: var(--accent);
+  letter-spacing: .04em; text-transform: uppercase; font-weight: 700;
+}
+.card p, .card li { margin: .35rem 0; font-size: 1.05rem; color: rgba(244,247,250,.88); }
+.note-line { color: var(--muted); font-size: 1rem; margin-top: 1rem; max-width: 40rem; }
+.thermo {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem;
+  align-items: start; max-width: 56rem;
+}
+@media (max-width: 800px) { .thermo { grid-template-columns: 1fr; } }
+.qr-box {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(253,186,116,.45);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  min-height: 12rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .5rem;
+}
+.qr-box img {
+  width: 9rem; height: 9rem;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
+  padding: .35rem;
+}
+.qr-box strong { color: var(--accent); font-size: 1rem; }
+.qr-box span { color: var(--muted); font-size: .9rem; }
+.qr-box a {
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: .25rem;
+}
+.qr-box a:hover { text-decoration: underline; }
+.timer {
+  margin-top: 1.25rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+}
+.timer-display {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: .02em;
+  min-width: 5.5ch;
+}
+.timer button {
+  font-family: inherit;
+  font-size: .9rem; font-weight: 600;
+  padding: .55rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  background: rgba(255,255,255,.08);
+  color: var(--ink);
+}
+.timer button.timer-start {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #fff;
+}
+.timer button:hover { filter: brightness(1.08); }
+.timer.running .timer-display { color: #86efac; }
+.timer.done .timer-display { color: #fca5a5; }
+.gold {
+  max-width: 48rem;
+  margin-top: 1rem;
+  padding: .9rem 1.15rem;
+  background: rgba(251,191,36,.12);
+  border: 1px solid rgba(251,191,36,.4);
+  border-radius: 12px;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: #fde68a;
+}
+.prompt {
+  max-width: 42rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+  line-height: 1.4;
+  color: rgba(244,247,250,.92);
+  margin: 0;
+}
+.key-msg {
+  max-width: 40rem;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+.phase {
+  display: grid; grid-template-columns: auto 1fr; gap: .75rem 1.25rem;
+  max-width: 48rem; align-items: start;
+}
+.phase .t {
+  font-family: var(--display); font-weight: 700;
+  color: var(--accent); font-size: 1.15rem; white-space: nowrap;
+}
+.phase .d { font-size: clamp(1rem, 1.8vw, 1.2rem); color: rgba(244,247,250,.9); padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
+.phase > *:nth-last-child(-n+2) { border-bottom: none; padding-bottom: 0; }
+.metric {
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+.metric .n {
+  font-family: var(--display); font-size: 1.75rem; font-weight: 700;
+  color: var(--accent); margin-bottom: .35rem;
+}
+.metric p { margin: 0; font-size: 1rem; color: rgba(244,247,250,.88); line-height: 1.4; }
+.footer-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: .65rem 1.25rem;
+  background: rgba(8,14,24,.85); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  font-size: .8rem; color: var(--muted); z-index: 20;
+}
+.progress {
+  flex: 1; max-width: 14rem; height: 4px;
+  background: rgba(255,255,255,.1); border-radius: 99px; overflow: hidden;
+}
+.progress > i {
+  display: block; height: 100%; width: 0%;
+  background: var(--accent-deep); border-radius: 99px; transition: width .25s ease;
+}
+.controls { display: flex; gap: .4rem; align-items: center; }
+.controls button {
+  background: rgba(255,255,255,.08); border: 1px solid var(--line);
+  color: var(--ink); border-radius: 8px; padding: .35rem .65rem;
+  cursor: pointer; font-size: .78rem; font-family: inherit;
+}
+.controls button:hover { background: rgba(194,65,12,.25); border-color: var(--accent); }
+.notes {
+  display: none; position: fixed; right: 1rem; bottom: 3.5rem;
+  width: min(28rem, calc(100vw - 2rem)); max-height: 40vh; overflow: auto;
+  background: #111827; border: 1px solid var(--line); border-radius: 12px;
+  padding: 1rem 1.15rem; z-index: 25; box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  font-size: .9rem; color: #d1d5db; line-height: 1.5;
+}
+.notes.open { display: block; }
+.notes strong { color: var(--accent); }
+.help {
+  position: fixed; top: .75rem; right: .75rem; z-index: 15;
+  font-size: .72rem; color: var(--muted);
+  background: rgba(0,0,0,.35); padding: .35rem .6rem; border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.url-chip {
+  display: inline-block;
+  margin-top: .75rem;
+  padding: .5rem .9rem;
+  background: rgba(255,255,255,.08);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: ui-monospace, monospace;
+  font-size: 1.05rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+a.url-chip:hover { border-color: var(--accent); }
+.ex-list {
+  display: grid;
+  gap: .65rem;
+  max-width: 54rem;
+  width: 100%;
+}
+.ex-list .ex {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: .65rem 1rem;
+  align-items: start;
+  padding: .65rem .85rem;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ex-list .ex .meta {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--accent);
+  line-height: 1.35;
+}
+.ex-list .ex .meta span {
+  display: block;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: .15rem;
+}
+.ex-list .ex p {
+  margin: 0;
+  font-size: clamp(.88rem, 1.5vw, 1.05rem);
+  line-height: 1.4;
+  color: rgba(244,247,250,.9);
+}
+@media (max-width: 700px) {
+  .ex-list .ex { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <div class="help">← → navegar · S notes · F fullscreen</div>
+  
+<div class="deck">
+
+    <!-- 1 Hero -->
+    <section class="slide hero active" data-notes="Bienvenida A+B juntos, online. No es un décimo taller. Hoy: cerrar Interacción + abrir hambre a Bloque 3. Calendario B3 = POR CONFIRMAR.">
+      <p class="kicker">Global Leadership · Tramontina México</p>
+      <h1>Cierre Bloque 2</h1>
+      <p class="lead">La Interacción — cómo conectamos sin perder el negocio.</p>
+      <div class="chips">
+        <span class="chip">Grupo A + B</span>
+        <span class="chip">Online · 3 horas</span>
+        <span class="chip">Adentro → Afuera</span>
+      </div>
+    </section>
+
+    <!-- 2 Arco -->
+    <section class="slide" data-notes="Nombrar el viaje completo. Bloque 1 hecho. Bloque 2 se cierra hoy. Bloque 3 = Liderazgo y Propósito.">
+      <p class="tag">El camino</p>
+      <h2>Adentro hacia afuera</h2>
+      <div class="phase">
+        <div class="t">1</div><div class="d"><strong>Individuo</strong> — cómo pensamos y formamos hábitos</div>
+        <div class="t">2</div><div class="d"><strong>Interacción</strong> — cómo colaboramos y negociamos ← hoy</div>
+        <div class="t">3</div><div class="d"><strong>Liderazgo y propósito</strong> — cómo impactamos</div>
+      </div>
+    </section>
+
+    <!-- 3 Frase ancla -->
+    <section class="slide" data-notes="Dejar la frase en silencio 3–5 segundos. Luego: tres movimientos del bloque, no resumen de talleres.">
+      <p class="tag">Idea central</p>
+      <p class="key-msg">Ya no es solo cómo pienso.<br>Es cómo conecto sin perder el negocio.</p>
+      <p class="note-line">La Interacción es el puente entre el individuo y el impacto.</p>
+    </section>
+
+    <!-- 4 Tres movimientos -->
+    <section class="slide" data-notes="Códigos HWF TCM GTY solo como referencia. No re-enseñar. Tres movimientos a integrar.">
+      <p class="tag">Bloque 2 · tres movimientos</p>
+      <h2>Lo que ya practicaron</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Influencia</h3>
+          <p>Interés genuino. Tratar a la otra persona como aliada.</p>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:.5rem">HWF</p>
+        </div>
+        <div class="card">
+          <h3>Distancia</h3>
+          <p>Entender cómo se comunica el otro antes de asumir mala fe.</p>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:.5rem">TCM</p>
+        </div>
+        <div class="card">
+          <h3>Negociación</h3>
+          <p>Separar a las personas del problema. Armar un acuerdo.</p>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:.5rem">GTY</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Valores wall -->
+    <section class="slide" data-notes="Mostrar los seis SIN clase. Destacar anclas de cosecha: Valorización, Transparencia, Trabajo. Satisfacción del cliente = norte del drill luego.">
+      <p class="tag">Valores Tramontina</p>
+      <h2>Cómo se viven en el día a día</h2>
+      <p class="lead" style="margin-bottom:1.25rem">La Interacción es cómo estos valores se juegan entre nosotros.</p>
+      <div class="grid-3">
+        <div class="card" style="border-color:rgba(253,186,116,.55)">
+          <h3>Valorización de las personas</h3>
+          <p>Crecimiento con compromiso · va con Influencia</p>
+        </div>
+        <div class="card">
+          <h3>Satisfacción del cliente</h3>
+          <p>Calidad que mejora la vida · foco del ejercicio</p>
+        </div>
+        <div class="card">
+          <h3>Liderazgo</h3>
+          <p>Competir con talento y costo · sigue en Bloque 3</p>
+        </div>
+        <div class="card">
+          <h3>Trabajo</h3>
+          <p>Foco, disciplina, resultados · va con Negociación</p>
+        </div>
+        <div class="card" style="border-color:rgba(253,186,116,.55)">
+          <h3>Transparencia</h3>
+          <p>Ética, diálogo claro · va con Distancia</p>
+        </div>
+        <div class="card">
+          <h3>Devoción</h3>
+          <p>Dedicación y pasión · sigue en Bloque 3</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Cosecha Influencia -->
+    <section class="slide" data-notes="Estación 1. Pedir un momento real del bloque. Etiquetar con UN valor.">
+      <p class="tag">Cosecha · estación 1</p>
+      <h2>Influencia</h2>
+      <div class="gold">Valor Tramontina: <strong>Valorización de las personas</strong></div>
+      <p class="prompt" style="margin-top:1.25rem">¿Cuándo trataste a la otra persona como aliada — y qué cambió?</p>
+      <p class="note-line">Escribe: qué hiciste · con quién · qué cambió · un valor.</p>
+    </section>
+
+    <!-- 7 Cosecha Distancia -->
+    <section class="slide" data-notes="Estación 2. Distancia de estilo, no juicio de carácter.">
+      <p class="tag">Cosecha · estación 2</p>
+      <h2>Distancia</h2>
+      <div class="gold">Valor Tramontina: <strong>Transparencia</strong></div>
+      <p class="prompt" style="margin-top:1.25rem">¿Cuándo entendiste cómo se comunica el otro antes de asumir mala fe?</p>
+      <p class="note-line">Escribe: qué hiciste · con quién · qué cambió · un valor.</p>
+    </section>
+
+    <!-- 8 Cosecha Negociación -->
+    <section class="slide" data-notes="Estación 3. Personas vs problema. Acuerdo usable.">
+      <p class="tag">Cosecha · estación 3</p>
+      <h2>Negociación</h2>
+      <div class="gold">Valor Tramontina: <strong>Trabajo</strong></div>
+      <p class="prompt" style="margin-top:1.25rem">¿Cuándo atacaron el problema juntos en lugar de atacarse?</p>
+      <p class="note-line">Escribe: qué hiciste · con quién · qué cambió · un valor.</p>
+    </section>
+
+    <!-- 9 Cosecha QR -->
+    <section class="slide" data-notes="QR → Google Form cosecha. Fallback: chat / 1–2 voces.">
+      <p class="tag">Cosecha</p>
+      <h2>Comparte tu momento</h2>
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <p class="lead">Un envío por estación · etiqueta con un valor Tramontina.</p>
+          <p class="note-line">Qué hiciste · con quién · qué cambió.</p>
+        </div>
+        <div class="qr-box">
+          <img src="../cosecha.png" alt="QR Cosecha Bloque 2">
+          <strong>Form / QR</strong>
+          <span>Escanea o abre el enlace</span>
+          <a href="https://forms.gle/MVwGvawSzrqwAaB9A" target="_blank" rel="noopener">Abrir formulario</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Break -->
+    <section class="slide" data-notes="Break 10–15′. Frase de continuidad. No cortar luego el debrief del drill ni el puente B3. Timer 12′ por defecto.">
+      <p class="tag">Pausa</p>
+      <h2>Break · 10–15 minutos</h2>
+      <p class="key-msg">Cerramos la cosecha del bloque.<br>Al volver, integramos en un solo caso.</p>
+      <div class="timer" data-minutes="12">
+        <span class="timer-display">12:00</span>
+        <button type="button" class="timer-start">Start</button>
+        <button type="button" class="timer-reset">Reset</button>
+      </div>
+    </section>
+
+    <!-- 11 Drill setup -->
+    <section class="slide" data-notes="Un escenario, muchas parejas en breakouts. NO fishbowl. Mitad Comercial, mitad Ops. Pegar URL role-play.html en chat — no proyectar ambas fichas en pantalla compartida.">
+      <p class="tag">Ejercicio en vivo</p>
+      <h2>Un caso · dos roles · todos juegan</h2>
+      <ul class="bullets">
+        <li><strong>Salas en paralelo</strong> — todos practican</li>
+        <li><strong>Comercial</strong> ↔ <strong>Ops / Logística</strong></li>
+        <li>Foco: <strong>Satisfacción del cliente</strong></li>
+        <li>Dos rondas: primero a su manera · luego con guía</li>
+      </ul>
+      <a class="url-chip" href="role-play.html" target="_blank" rel="noopener">role-play.html</a>
+    </section>
+
+    <!-- 12 Brief -->
+    <section class="slide" data-notes="Leer en voz alta. Luego pegar role-play.html en chat. Spoilers: cada quien abre solo su pestaña de rol.">
+      <p class="tag">Caso compartido</p>
+      <h2>El pedido fuera de forecast</h2>
+      <ul class="bullets">
+        <li>Cliente clave: <strong>15,000 uds</strong> fuera de forecast · entrega en <strong>7 días</strong></li>
+        <li>Si el <strong>nivel de servicio (fill-rate)</strong> baja del <strong>95%</strong>, el cliente corta o penaliza</li>
+        <li>Comercial necesita liberar el pedido · Ops ve flete exprés y desabasto a otras cuentas</li>
+        <li>Un acuerdo que proteja al <strong>cliente</strong> sin pelearse entre áreas</li>
+      </ul>
+    </section>
+
+    <!-- 13 R1 -->
+    <section class="slide" data-notes="Ronda 1 CIEGA. Pegar role-play.html ahora. Solo ficha — sin secuencia Influencia/Distancia/Negociación. Abrir breakouts.">
+      <p class="tag">Ronda 1 · sin guía</p>
+      <h2>Solo tu ficha</h2>
+      <p class="prompt">Negocien a su manera.</p>
+      <p class="note-line">Abre solo tu rol. Lee el historial ~60 s. No muestres la ficha de la otra persona.</p>
+      <a class="url-chip" href="role-play.html" target="_blank" rel="noopener">role-play.html</a>
+      <div class="timer" data-minutes="6">
+        <span class="timer-display">6:00</span>
+        <button type="button" class="timer-start">Start</button>
+        <button type="button" class="timer-reset">Reset</button>
+      </div>
+    </section>
+
+    <!-- 14 Snap -->
+    <section class="slide" data-notes="Contraste corto. 2–3 voces máx. Luego reiniciar mismas parejas con los tres pasos.">
+      <p class="tag">Contraste</p>
+      <p class="prompt">¿Qué pasó primero: <strong>posición</strong> o <strong>interés</strong>?</p>
+      <p class="note-line">Una pregunta. Luego repetimos el mismo caso — ahora con los tres pasos.</p>
+    </section>
+
+    <!-- 15 R2 -->
+    <section class="slide" data-notes="Mismas parejas · mismo role-play.html si lo perdieron. Pegar en chat los tres pasos (abajo). 8–10′.">
+      <p class="tag">Ronda 2 · con guía</p>
+      <h2>Los tres pasos</h2>
+      <div class="phase">
+        <div class="t">1</div><div class="d"><strong>Influencia</strong> — qué necesita el otro para no quedar mal</div>
+        <div class="t">2</div><div class="d"><strong>Distancia</strong> — nombrar urgencia vs. riesgo sin mala fe</div>
+        <div class="t">3</div><div class="d"><strong>Negociación</strong> — armar un acuerdo: lotes · flete · forecast</div>
+      </div>
+      <p class="note-line">Misma ficha. Coach pega la secuencia en el chat de cada sala.</p>
+      <div class="timer" data-minutes="10">
+        <span class="timer-display">10:00</span>
+        <button type="button" class="timer-start">Start</button>
+        <button type="button" class="timer-reset">Reset</button>
+      </div>
+    </section>
+
+    <!-- 16 Debrief -->
+    <section class="slide" data-notes="2–3 parejas. Luego frase de puente. Liderazgo/Devoción para B3 — no sobrecargar aquí.">
+      <p class="tag">¿Qué vimos?</p>
+      <h2>Conducta y valores</h2>
+      <ul class="bullets">
+        <li>¿Cuál fue el acuerdo — o dónde se trabaron?</li>
+        <li>¿Dónde estuvo Influencia / Distancia / Negociación?</li>
+        <li>¿Qué valor honraron o dejaron de lado?</li>
+      </ul>
+      <div class="gold">Cuando el cliente es el foco y la otra área no es el enemigo, la Interacción ya está lista para Liderazgo y Propósito.</div>
+    </section>
+
+    <!-- 17 PRL -->
+    <section class="slide" data-notes="Provoca, no enseñes. Código PRL. Sin nombre de libro.">
+      <p class="tag">Bloque 3 · provocación</p>
+      <h2>Arquitectura de alto rendimiento</h2>
+      <p class="code-line" style="color:var(--muted)">PRL</p>
+      <p class="prompt">¿Dónde pedimos rendimiento… y tratamos a la gente como niños?</p>
+      <p class="note-line">Adultos · confianza · responsabilidad sin quemar al equipo.</p>
+    </section>
+
+    <!-- 18 TDC -->
+    <section class="slide" data-notes="Código TDC. Productividad consciente.">
+      <p class="tag">Bloque 3 · provocación</p>
+      <h2>Productividad consciente y gobernanza</h2>
+      <p style="color:var(--muted);margin:0 0 1rem">TDC</p>
+      <p class="prompt">¿Qué estamos optimizando que no debería existir?</p>
+      <p class="note-line">Atención · valores · gobernanza · menos desgaste ciego.</p>
+    </section>
+
+    <!-- 19 SWW -->
+    <section class="slide" data-notes="Código SWW. Propósito bajo presión.">
+      <p class="tag">Bloque 3 · provocación</p>
+      <h2>Visión orientada al propósito</h2>
+      <p style="color:var(--muted);margin:0 0 1rem">SWW</p>
+      <p class="prompt">Cuando chocan los objetivos, ¿cuál es el “para qué” que desempatará?</p>
+      <p class="note-line">Propósito que sale de la diapositiva y llega al turno.</p>
+    </section>
+
+    <!-- 20 Calendario -->
+    <section class="slide" data-notes="TODO el calendario = POR CONFIRMAR. Mayo: ambas opciones. No vender como cerrado.">
+      <p class="tag">Bloque 3 · propuesta</p>
+      <h2>Calendario 2027</h2>
+      <div class="gold" style="margin-bottom:1rem"><strong>POR CONFIRMAR</strong> — propuesta de trabajo, no fechas cerradas</div>
+      <div class="grid-2">
+        <div class="metric"><div class="n">Feb</div><p>PRL · Arquitectura de alto rendimiento<br>2 · 9 · 11 · 18</p></div>
+        <div class="metric"><div class="n">Mar</div><p>TDC · Productividad consciente<br>2 · 9 · 11 · 18</p></div>
+        <div class="metric"><div class="n">Abr</div><p>SWW · Visión orientada al propósito<br>6 · 13 · 15 · 22</p></div>
+        <div class="metric"><div class="n">May</div><p>Cierre A+B<br>Opción 11 · o · opción 13</p></div>
+      </div>
+    </section>
+
+    <!-- 21 Ritmo -->
+    <section class="slide" data-notes="Recordar formato mensual vs cierre conjunto.">
+      <p class="tag">Ritmo del programa</p>
+      <h2>Cómo siguen las sesiones</h2>
+      <div class="phase">
+        <div class="t">S1</div><div class="d"><strong>Martes</strong> — taller completo (Grupo A o B)</div>
+        <div class="t">S2</div><div class="d"><strong>Jueves</strong> — Oratoria ↔ PrinciplesYou (mismo grupo, otra semana)</div>
+        <div class="t">Cierre</div><div class="d"><strong>Conjunto</strong> — A + B en una sola sala (como hoy)</div>
+      </div>
+    </section>
+
+    <!-- 22 Compromiso ejemplos -->
+    <section class="slide" data-notes="Mostrar ejemplos 20–30″. Luego form: movimiento → valor → compromiso. No leer todos en voz alta.">
+      <p class="tag">Compromiso · ejemplos</p>
+      <h2>Así se ve uno concreto</h2>
+      <div class="ex-list">
+        <div class="ex">
+          <div class="meta">Influencia<span>Valorización de las personas</span></div>
+          <p>Antes de empujar mi prioridad con Comercial, voy a preguntarle a [nombre/rol] qué necesita para no quedar mal con su KPI.</p>
+        </div>
+        <div class="ex">
+          <div class="meta">Distancia<span>Transparencia</span></div>
+          <p>Cuando Ops diga “no se puede”, voy a preguntar <em>qué indicador</em> está protegiendo antes de asumir que “no quieren ayudar”.</p>
+        </div>
+        <div class="ex">
+          <div class="meta">Negociación<span>Trabajo</span></div>
+          <p>En el siguiente conflicto de pedido urgente, voy a proponer al menos una opción de lotes/fechas en lugar de escalar de inmediato.</p>
+        </div>
+        <div class="ex">
+          <div class="meta">Negociación<span>Satisfacción del cliente</span></div>
+          <p>Voy a nombrar en la mesa “qué le pasa al cliente si no acordamos” antes de pelear por quién tiene razón entre áreas.</p>
+        </div>
+        <div class="ex">
+          <div class="meta">Influencia<span>Liderazgo</span></div>
+          <p>Esta semana voy a llevar a mi director <strong>dos opciones</strong> ya conversadas con el par, no solo el problema.</p>
+        </div>
+        <div class="ex">
+          <div class="meta">Negociación<span>Devoción</span></div>
+          <p>Voy a cerrar un pendiente con [área] que llevo pateando, con una fecha y un responsable claros.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 23 Compromiso form -->
+    <section class="slide" data-notes="Orden del form: 1 movimiento · 2 valor · 3 compromiso · 4 señal. QR → Google Form. Fallback: voz o chat.">
+      <p class="tag">Compromiso puente</p>
+      <h2>Interacción → Impacto</h2>
+      <p class="prompt">Hasta el próximo taller: <strong>un</strong> movimiento · el <strong>valor</strong> al que lo relacionas · <strong>un</strong> comportamiento concreto.</p>
+      <div class="grid-2" style="margin-top:1.5rem;align-items:center">
+        <ul class="bullets">
+          <li>Influencia · Distancia · Negociación</li>
+          <li>¿A qué valor Tramontina lo relacionas?</li>
+          <li>Observable · con alguien real</li>
+        </ul>
+        <div class="qr-box">
+          <img src="../compromiso.png" alt="QR Compromiso Bloque 2">
+          <strong>Carta / form</strong>
+          <span>Escanea o abre el enlace</span>
+          <a href="https://forms.gle/YBWvBqCSBRMk4pyG9" target="_blank" rel="noopener">Abrir formulario</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 Cierre -->
+    <section class="slide" data-notes="Cerrar con Liderazgo + Devoción como tirón. Gracias. Coordinación Tramontina para fechas.">
+      <p class="tag">Cierre</p>
+      <h2>Gracias</h2>
+      <p class="key-msg">De cómo conectamos… a para qué lideramos.</p>
+      <div class="chips">
+        <span class="chip">Liderazgo</span>
+        <span class="chip">Devoción</span>
+        <span class="chip">Bloque 3 · por confirmar</span>
+      </div>
+      <p class="note-line" style="margin-top:1.5rem">Dudas de calendario o asistencia → coordinación del programa en Tramontina.</p>
+    </section>
+
+  </div>
+
+<aside class="notes" id="notes"></aside>
+  <div class="footer-bar">
+    <span>Cierre Bloque 2 · Tramontina · Facilitador</span>
+    <div class="progress"><i id="bar"></i></div>
+    <span id="counter">1 / 17</span>
+    <div class="controls">
+      <button type="button" id="prev">Ant</button>
+      <button type="button" id="next">Sig</button>
+      <button type="button" id="notesBtn">Notes (S)</button>
+      <button type="button" id="fsBtn">Fullscreen (F)</button>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counter = document.getElementById("counter");
+  const bar = document.getElementById("bar");
+  const notesEl = document.getElementById("notes");
+  let i = 0;
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function initTimers() {
+    document.querySelectorAll(".timer").forEach(function (el) {
+      if (el._timerReady) return;
+      el._timerReady = true;
+      const mins = parseFloat(el.getAttribute("data-minutes")) || 0;
+      let total = Math.round(mins * 60);
+      let left = total;
+      let interval = null;
+      const display = el.querySelector(".timer-display");
+      const startBtn = el.querySelector(".timer-start");
+      const resetBtn = el.querySelector(".timer-reset");
+
+      function render() {
+        display.textContent = formatTime(left);
+      }
+
+      function stop() {
+        if (interval) { clearInterval(interval); interval = null; }
+        el.classList.remove("running");
+        startBtn.textContent = "Start";
+      }
+
+      startBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (interval) {
+          stop();
+          return;
+        }
+        if (left <= 0) left = total;
+        el.classList.add("running");
+        el.classList.remove("done");
+        startBtn.textContent = "Pause";
+        interval = setInterval(function () {
+          left -= 1;
+          render();
+          if (left <= 0) {
+            stop();
+            el.classList.add("done");
+            left = 0;
+            render();
+          }
+        }, 1000);
+      });
+
+      resetBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        stop();
+        left = total;
+        el.classList.remove("done");
+        render();
+      });
+
+      render();
+    });
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, idx) { s.classList.toggle("active", idx === i); });
+    counter.textContent = (i + 1) + " / " + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + "%";
+    const note = slides[i].getAttribute("data-notes") || "";
+    notesEl.innerHTML = "<strong>Speaker</strong><br>" + note;
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+
+  function next() { show(i + 1); }
+  function prev() { show(i - 1); }
+
+  document.getElementById("next").addEventListener("click", next);
+  document.getElementById("prev").addEventListener("click", prev);
+  document.getElementById("notesBtn").addEventListener("click", function () {
+    notesEl.classList.toggle("open");
+  });
+  document.getElementById("fsBtn").addEventListener("click", function () {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "BUTTON" || e.target.tagName === "INPUT")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) {
+      e.preventDefault(); next();
+    } else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) {
+      e.preventDefault(); prev();
+    } else if (e.key === "s" || e.key === "S") {
+      notesEl.classList.toggle("open");
+    } else if (e.key === "f" || e.key === "F") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    } else if (e.key === "Home") { show(0); }
+    else if (e.key === "End") { show(slides.length - 1); }
+  });
+
+  initTimers();
+  const hash = parseInt((location.hash || "#1").slice(1), 10);
+  show(Number.isFinite(hash) && hash > 0 ? hash - 1 : 0);
+})();
+  </script>
+</body>
+</html>

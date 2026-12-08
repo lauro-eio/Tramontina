@@ -1,3 +1,7 @@
 _source
-themes/**/_source
+site/themes/**/_source
 data
+briefs
+scripts
+config
+_archive

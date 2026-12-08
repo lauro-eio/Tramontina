@@ -4,3 +4,6 @@ data/
 # Local / editor
 .DS_Store
 *.swp
+
+# Local working plans (not for commit)
+*.local.md

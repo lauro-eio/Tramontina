@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cierre Bloque 2 — Drill: brief y fichas Comercial / Ops">
+  <meta name="robots" content="noindex">
+  <title>Cierre Bloque 2 · Fichas del drill</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #f5f5f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    header { text-align: center; margin-bottom: 1.25rem; }
+    header .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+    }
+    header h1 {
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    header .mantra {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    .spoiler-note {
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #9a3412;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .nav-tabs button {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      border: 2px solid #e5e7eb;
+      background: #fff;
+      color: #374151;
+      cursor: pointer;
+    }
+    .nav-tabs button.active {
+      border-color: #c2410c;
+      background: #c2410c;
+      color: #fff;
+    }
+    .block { display: none; }
+    .block.active { display: block; }
+    .scenario {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      border-left: 4px solid #c2410c;
+    }
+    .scenario h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      color: #c2410c;
+    }
+    .scenario p {
+      color: #374151;
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+    }
+    .scenario p:last-child { margin-bottom: 0; }
+    .rules-list {
+      list-style: none;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    .rules-list li {
+      font-size: 0.9rem;
+      color: #4b5563;
+      padding: 0.35rem 0 0.35rem 1.25rem;
+      position: relative;
+    }
+    .rules-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #c2410c;
+      font-weight: bold;
+    }
+    .role-panel {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      border-top: 4px solid #c2410c;
+    }
+    .role-panel[data-role="com"] { border-top-color: #dc2626; }
+    .role-panel[data-role="ops"] { border-top-color: #2563eb; }
+    .role-panel-head { padding: 1.35rem 1.5rem 1rem; }
+    .role-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+    }
+    .role-panel-head h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      line-height: 1.3;
+    }
+    .role-panel[data-role="com"] .role-panel-head h2 { color: #dc2626; }
+    .role-panel[data-role="ops"] .role-panel-head h2 { color: #2563eb; }
+    .role-subtitle {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+      font-style: italic;
+    }
+    .role-panel-body { padding: 0 1.5rem 1.5rem; }
+    .confidential-banner {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .role-section { margin-bottom: 1.1rem; }
+    .role-section:last-child { margin-bottom: 0; }
+    .role-section h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+    }
+    .role-section p,
+    .role-section li {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.65;
+    }
+    .role-section ul { list-style: none; padding: 0; }
+    .role-section li {
+      padding: 0.3rem 0 0.3rem 1.1rem;
+      position: relative;
+    }
+    .role-section li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #c2410c;
+      font-weight: bold;
+    }
+    .first-move {
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #9a3412;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="badge">Cierre Bloque 2 · Drill</p>
+      <h1>Pedido fuera de forecast</h1>
+      <p class="mantra">Un caso · dos roles · negocien a su manera (Ronda 1)</p>
+    </header>
+
+    <p class="spoiler-note">Abre solo la pestaña de tu rol. No revises la ficha de tu contraparte.</p>
+
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="active" data-block="brief" role="tab" aria-selected="true">Brief</button>
+      <button type="button" data-block="com" role="tab" aria-selected="false">Comercial</button>
+      <button type="button" data-block="ops" role="tab" aria-selected="false">Ops / Logística</button>
+    </div>
+
+    <div class="block active" id="block-brief">
+      <section class="scenario" aria-labelledby="brief-title">
+        <h2 id="brief-title">Caso compartido</h2>
+        <p>
+          Un cliente clave pide <strong>15,000 unidades fuera de forecast</strong> con entrega en
+          <strong>7 días hábiles</strong> para una promoción. Si el servicio cae del
+          <strong>95% fill-rate</strong>, el cliente corta o penaliza.
+        </p>
+        <p>
+          <strong>Comercial</strong> necesita liberar el pedido.
+          <strong>Ops / Logística</strong> ve riesgo de flete exprés y desabasto a otras cuentas.
+        </p>
+        <p>
+          Tienen pocos minutos para llegar a un acuerdo que proteja al <strong>cliente</strong>
+          sin pelearse entre áreas.
+        </p>
+        <ul class="rules-list">
+          <li><strong>Ronda 1:</strong> solo tu ficha — lee el <strong>historial</strong> ~60 s, luego negocien <strong>a su manera</strong>.</li>
+          <li>Mitad de la sala = Comercial · mitad = Ops / Logística.</li>
+          <li>Norte: <strong>Satisfacción del cliente</strong> (problema compartido, no ego).</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="block" id="block-com">
+      <article class="role-panel" data-role="com">
+        <div class="role-panel-head">
+          <span class="role-tag">Solo este rol</span>
+          <h2>Comercial · KAM / cuenta clave</h2>
+          <p class="role-subtitle">vs. Ops / Logística</p>
+        </div>
+        <div class="role-panel-body">
+          <div class="confidential-banner">Confidencial — no muestres esta ficha a Ops</div>
+          <div class="role-section">
+            <h4>Historial (solo tú)</h4>
+            <ul>
+              <li>
+                Llevas ~3 años como KAM de esta cuenta. La cabecera de esta promo es
+                <em>tuya</em> frente al cliente: la negociaste tú.
+              </li>
+              <li>
+                El trimestre pasado perdiste un slot similar por llegar tarde; el cliente te lo
+                marcó en la reunión y tu jefe preguntó: “¿quién mueve a Ops?”.
+              </li>
+              <li>
+                Tu cuota y tu bono cuelgan de este fill-rate; si caes debajo del
+                <strong>95%</strong>, la penalización te cae a ti, no al almacén.
+              </li>
+              <li>
+                Te molesta cuando Ops habla del “costo de flete” como si el cliente fuera solo
+                un número: tú vives la amenaza de corte.
+              </li>
+              <li>
+                Respetas a Ops cuando pone capacidad real encima de la mesa: necesitas un sí
+                creíble, no un “ya vemos”.
+              </li>
+              <li>
+                Si te empujan: pide números (capacidad, fecha, % del primer lote) y no aflojes
+                el mínimo de ~6,000 sin un plan que el cliente pueda firmar.
+              </li>
+            </ul>
+          </div>
+          <div class="role-section">
+            <h4>Posición inicial</h4>
+            <p>
+              Exigir liberación del pedido <strong>completo</strong> con <strong>flete exprés</strong>
+              para no perder cabecera / promoción.
+            </p>
+          </div>
+          <div class="role-section">
+            <h4>Intereses (no los leas en voz alta al inicio)</h4>
+            <ul>
+              <li>Cumplir cuota / bono.</li>
+              <li>Evitar penalización del cliente si el fill-rate baja del <strong>95%</strong>.</li>
+            </ul>
+          </div>
+          <div class="role-section">
+            <h4>Monedas de cambio</h4>
+            <ul>
+              <li>Aceptar <strong>2 lotes</strong> si el primero cubre exhibición.</li>
+              <li>Comprometer forecast del próximo trimestre con <strong>30 días</strong> de anticipación.</li>
+              <li>Pedir al cliente <strong>+48 h</strong> de ventana de recepción.</li>
+            </ul>
+          </div>
+          <div class="role-section">
+            <h4>Mínimo aceptable</h4>
+            <p>Al menos <strong>~6,000 uds</strong> en la fecha inicial para asegurar cabecera.</p>
+          </div>
+          <div class="role-section">
+            <h4>Si no hay acuerdo</h4>
+            <p>Escalar a Dirección con propuesta de costo compartido — peor que un empaque en la mesa.</p>
+          </div>
+          <div class="role-section">
+            <h4>Regla</h4>
+            <p>Indaga restricciones de almacén/flete <strong>antes</strong> de exigir el 100%.</p>
+            <p class="first-move">
+              Primer movimiento: haz que Ops se sienta escuchado — no “ya lo resolví con el cliente”.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="block" id="block-ops">
+      <article class="role-panel" data-role="ops">
+        <div class="role-panel-head">
+          <span class="role-tag">Solo este rol</span>
+          <h2>Ops / Logística · Planeación y demanda</h2>
+          <p class="role-subtitle">vs. Comercial</p>
+        </div>
+        <div class="role-panel-body">
+          <div class="confidential-banner">Confidencial — no muestres esta ficha a Comercial</div>
+          <div class="role-section">
+            <h4>Historial (solo tú)</h4>
+            <ul>
+              <li>
+                Vienes de planeación / demanda: tu KPI mira la red completa, no solo la cuenta
+                “estrella”.
+              </li>
+              <li>
+                El mes pasado un flete exprés “urgente” de Comercial te reventó el margen y te
+                obligó a retrasar dos cuentas chicas que después reclamaron.
+              </li>
+              <li>
+                Si absorbes 100% del exprés (~<strong>22%</strong> a tu KPI) sin compensación,
+                tu jefe te marca el mes — y las otras cuentas te van a cobrar el favor.
+              </li>
+              <li>
+                Te molesta cuando Comercial llega con el “ya se lo prometí al cliente” como si
+                el almacén fuera elástico.
+              </li>
+              <li>
+                Respetas a Comercial cuando trae forecast y ventana real: ahí sí puedes armar
+                lotes.
+              </li>
+              <li>
+                Si te empujan: no digas “no” vacío — ofrece 2 lotes / consolidado / prioridad
+                de empaque, y di el <strong>NO</strong> solo al flete 100% a cargo de Logística
+                sin compensación.
+              </li>
+            </ul>
+          </div>
+          <div class="role-section">
+            <h4>Posición inicial</h4>
+            <p>
+              Rechazar la orden extraordinaria tal como está
+              (7 días, volumen completo, flete exprés a cargo de Logística).
+            </p>
+          </div>
+          <div class="role-section">
+            <h4>Intereses (no los leas en voz alta al inicio)</h4>
+            <ul>
+              <li>Evitar sobrecosto de flete exprés (~<strong>22%</strong> castigo a tu KPI).</li>
+              <li>Proteger fill-rate de <strong>otras</strong> cuentas si se prioriza solo a este cliente.</li>
+            </ul>
+          </div>
+          <div class="role-section">
+            <h4>Monedas de cambio</h4>
+            <ul>
+              <li><strong>2 lotes</strong> (ej. 40% día 5 / 60% día 14).</li>
+              <li>Flete consolidado.</li>
+              <li>Ajuste de prioridad de empaque en planta.</li>
+            </ul>
+          </div>
+          <div class="role-section">
+            <h4>Límite</h4>
+            <p>
+              Sí al pedido <strong>solo si</strong> Comercial absorbe flete exprés
+              <strong>o</strong> el cliente acepta entrega escalonada.
+              Flete exprés 100% a Logística sin compensación = <strong>NO</strong>.
+            </p>
+          </div>
+          <div class="role-section">
+            <h4>Regla</h4>
+            <p>No cedas flete exprés sin lote escalonado o compensación clara.</p>
+            <p class="first-move">
+              Primer movimiento: nombra el riesgo sin tratar a Comercial como el enemigo.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer>Cierre Bloque 2 · Tramontina · Fuente: drill.md · La secuencia de Ronda 2 la pega el coach en chat / deck</footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".nav-tabs button");
+    const blocks = document.querySelectorAll(".block");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.block;
+        tabs.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        blocks.forEach((block) => {
+          block.classList.toggle("active", block.id === "block-" + id);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
